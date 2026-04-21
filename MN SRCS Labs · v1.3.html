@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MN SRCS Labs">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23E8C96A'/><stop offset='1' stop-color='%23C9A84C'/></linearGradient><linearGradient id='sv' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23C0C0C0' stop-opacity='0'/><stop offset='0.5' stop-color='%23D8D8D8' stop-opacity='1'/><stop offset='1' stop-color='%23C0C0C0' stop-opacity='0'/></linearGradient></defs><rect width='180' height='180' rx='38' fill='%230A0A0A'/><circle cx='90' cy='90' r='70' fill='none' stroke='url(%23g)' stroke-width='1.5' opacity='0.55'/><text x='50%25' y='60%25' font-family='Georgia,serif' font-size='112' font-weight='700' text-anchor='middle' fill='url(%23g)'>S</text><line x1='45' y1='125' x2='135' y2='125' stroke='url(%23sv)' stroke-width='1.2'/><text x='50%25' y='84%25' font-family='monospace' font-size='16' letter-spacing='5' text-anchor='middle' fill='%237A6330'>SRCS</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23E8C96A'/><stop offset='1' stop-color='%23C9A84C'/></linearGradient><linearGradient id='sv' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23C0C0C0' stop-opacity='0'/><stop offset='0.5' stop-color='%23D8D8D8' stop-opacity='1'/><stop offset='1' stop-color='%23C0C0C0' stop-opacity='0'/></linearGradient></defs><rect width='180' height='180' rx='38' fill='%230A0A0A'/><circle cx='90' cy='90' r='70' fill='none' stroke='url(%23g)' stroke-width='1.5' opacity='0.55'/><text x='50%25' y='60%25' font-family='Georgia,serif' font-size='112' font-weight='700' text-anchor='middle' fill='url(%23g)'>S</text><line x1='45' y1='125' x2='135' y2='125' stroke='url(%23sv)' stroke-width='1.2'/><text x='50%25' y='84%25' font-family='monospace' font-size='16' letter-spacing='5' text-anchor='middle' fill='%237A6330'>SRCS</text></svg>">
+<title>MN SRCS Labs · v1.3</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: #7A6330;
+  --ink: #0A0A0A;
+  --ink2: #131313;
+  --ink3: #1C1C1C;
+  --ink4: #252525;
+  --ink5: #2E2E2E;
+  --text: #EDE5D5;
+  --text2: #B8AE9C;
+  --muted: #666;
+  --muted2: #888;
+  --green: #2ECC8A;
+  --amber: #E8963A;
+  --red: #E84A3A;
+  --blue: #3A8EE8;
+  --bdr: rgba(201,168,76,0.20);
+  --bdr2: rgba(201,168,76,0.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.6;
+}
+
+.app { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+/* ── Animations ── */
+@keyframes fadeDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp   { from { opacity:0; transform:translateY(14px);  } to { opacity:1; transform:translateY(0); } }
+@keyframes pulseGold { 0%,100%{ box-shadow:0 0 0 rgba(201,168,76,0); } 50%{ box-shadow:0 0 18px rgba(201,168,76,0.35); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MASTER HEADER ── */
+.master-header { text-align: center; margin-bottom: 2rem; animation: fadeDown 0.6s ease both; }
+.master-logo { width: 91px; height: 91px; margin: 0 auto 0.5rem; display: block; }
+.master-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.25rem, 7.5vw, 4.2rem); letter-spacing:0.045em; color:var(--text); line-height:0.92; margin-bottom:0.3rem; }
+.master-title em { color:var(--gold); font-style:normal; }
+.master-title .amp { color: var(--gold-dim); font-style: italic; font-family: Georgia, serif; font-size: 0.6em; letter-spacing: 0; padding: 0 0.15em; }
+.master-eyebrow { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.22em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:0.55rem; }
+.master-sub { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.08em; margin-top:0.1rem; }
+
+/* Generic sub-app headers */
+.header { text-align: center; margin-bottom: 1.6rem; animation: fadeDown 0.6s ease both; }
+
+.eyebrow { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.22em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:0.5rem; }
+.h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.2rem,3.75vw,2rem); letter-spacing:0.05em; color:var(--text); line-height:0.92; margin-bottom:0.3rem; }
+.h1 em { color:var(--gold); font-style:normal; }
+.hsub { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.08em; }
+.gold-line { width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0.9rem auto; }
+
+/* ── PANEL ── */
+.panel { background:var(--ink2); border:0.5px solid var(--bdr); border-radius:14px; padding:1.3rem 1.4rem; animation:fadeUp 0.5s ease both; margin-bottom:0.85rem; }
+.ptitle { font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:0.20em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:1rem; }
+
+/* ── SECTION BREAK ── */
+.section-break { margin:2.5rem 0 2rem; display:flex; align-items:center; gap:1.2rem; }
+.section-break-line { flex:1; height:0.5px; background:linear-gradient(90deg,transparent,var(--gold-dim),transparent); }
+.section-break-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.28em; color:var(--gold-dim); text-transform:uppercase; white-space:nowrap; }
+
+/* ═══════════════════════════════════════════════════
+   KELLY CRITERION (new, top section)
+   ═══════════════════════════════════════════════════ */
+
+.k-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:0.75rem; margin-bottom:1rem; }
+.k-block label { display:block; font-family:'DM Mono',monospace; font-size:8.5px; color:var(--muted); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:6px; }
+
+.k-input {
+  width:100%; background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:8px; padding:11px 12px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:13px;
+  letter-spacing:0.04em; outline:none;
+  text-align:left;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -moz-appearance:textfield;
+}
+.k-input::-webkit-outer-spin-button, .k-input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.k-input:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.k-input-prefix { position:relative; }
+.k-input-prefix::before { content:'$'; position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--gold-dim); font-family:'DM Mono',monospace; font-size:13px; pointer-events:none; }
+.k-input-prefix .k-input { padding-left:22px; }
+
+.k-sel {
+  width:100%; background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:8px; padding:11px 12px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:12px;
+  letter-spacing:0.05em; outline:none; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23C9A84C' stroke-width='1.2' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.k-sel:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.k-sel option { background:var(--ink3); color:var(--text); }
+
+/* Kelly slider */
+.k-slider-block { margin-top: 0.2rem; }
+.k-slider-hdr { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px; }
+.k-slider-name { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted2); letter-spacing:0.08em; text-transform:uppercase; }
+.k-slider-read { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:var(--gold-light); letter-spacing:0.04em; }
+.k-rwrap { position:relative; }
+.k-tfill { height:3px; border-radius:2px; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); margin-bottom:-3px; pointer-events:none; transition:width 0.06s; }
+input[type=range].k-range {
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:3px; border-radius:2px;
+  background:var(--ink5); outline:none; cursor:pointer; display:block;
+}
+input[type=range].k-range::-webkit-slider-thumb {
+  -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+  background:var(--gold); border:2.5px solid var(--ink);
+  box-shadow:0 0 10px rgba(201,168,76,0.45); cursor:pointer; transition:transform 0.15s,box-shadow 0.15s;
+}
+input[type=range].k-range::-webkit-slider-thumb:active { transform:scale(1.28); box-shadow:0 0 18px rgba(201,168,76,0.7); }
+input[type=range].k-range::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:var(--gold); border:2.5px solid var(--ink); cursor:pointer; }
+.k-slider-hint { display:flex; justify-content:space-between; margin-top:6px; }
+.k-slider-hint span { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+/* Kelly output boxes */
+.k-out-grid { display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:1.1rem; }
+.k-out-box {
+  background: var(--ink3); border: 0.5px solid var(--gold-dim);
+  border-radius: 12px; padding: 1rem 1.1rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.k-out-box::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.k-out-lbl { font-family:'DM Mono',monospace; font-size:8.5px; color:var(--gold-dim); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:6px; }
+.k-out-val { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; line-height:1; letter-spacing:0.04em; color:var(--gold-light); transition:color 0.3s; }
+.k-out-sub { font-family:'DM Mono',monospace; font-size:9.5px; color:var(--muted2); margin-top:5px; letter-spacing:0.04em; }
+
+/* Kelly bet-type toggle */
+.k-bet-title { font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:0.20em; color:var(--gold-dim); text-transform:uppercase; margin: 1.4rem 0 0.8rem; }
+.k-bet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem; margin-bottom:1rem; }
+.k-bet-pill {
+  background:var(--ink4); border:0.5px solid var(--bdr2); border-radius:10px;
+  padding:0.7rem 0.55rem; text-align:center; cursor:pointer; transition:all 0.2s;
+  user-select:none;
+}
+.k-bet-pill:hover { border-color:var(--gold-dim); background:var(--ink3); }
+.k-bet-pill.active { background:rgba(201,168,76,0.10); border-color:var(--gold); box-shadow:0 0 14px rgba(201,168,76,0.15); }
+.k-bet-name { font-family:'Bebas Neue',sans-serif; font-size:0.95rem; color:var(--text); letter-spacing:0.06em; line-height:1; }
+.k-bet-pill.active .k-bet-name { color:var(--gold-light); }
+.k-bet-cost { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); margin-top:4px; letter-spacing:0.08em; }
+.k-bet-pill.active .k-bet-cost { color:var(--gold-dim); }
+
+/* Kelly final result row */
+.k-final {
+  background: linear-gradient(135deg, rgba(201,168,76,0.10), rgba(201,168,76,0.04));
+  border: 0.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem;
+  box-shadow: 0 0 18px rgba(201,168,76,0.08);
+}
+.k-final-col { text-align: center; }
+.k-final-lbl { font-family:'DM Mono',monospace; font-size:8.5px; color:var(--gold-dim); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:4px; }
+.k-final-val { font-family:'Bebas Neue',sans-serif; font-size:1.7rem; color:var(--gold-light); letter-spacing:0.04em; line-height:1; }
+.k-final-sub { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted2); margin-top:3px; }
+
+.k-note { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.05em; margin-top:0.8rem; text-align:center; line-height:1.6; }
+
+/* ═══════════════════════════════════════════════════
+   MEDIA NOISE ― carried over from v1.0
+   ═══════════════════════════════════════════════════ */
+
+/* SELECTOR ROW */
+.sel-grid { display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; }
+.sel-block label { display:block; font-family:'DM Mono',monospace; font-size:8.5px; color:var(--muted); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:6px; }
+.sel {
+  width:100%; background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:8px; padding:11px 12px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:12px;
+  letter-spacing:0.05em; outline:none; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23C9A84C' stroke-width='1.2' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.sel:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.sel option { background:var(--ink3); color:var(--text); }
+
+/* TOP 3 LEADERBOARD */
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:0.85rem; }
+.scard { background:var(--ink3); border:0.5px solid var(--bdr2); border-radius:11px; padding:0.9rem 0.85rem; text-align:center; animation:fadeUp 0.5s ease both; position:relative; overflow:hidden; min-height:115px; display:flex; flex-direction:column; justify-content:center; }
+.scard::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold-dim),transparent); }
+.scard.rank1 { border-color:var(--gold); box-shadow:0 0 14px rgba(201,168,76,0.14); }
+.scard.rank1::before { background:linear-gradient(90deg,transparent,var(--gold),transparent); height:2.5px; }
+.scard .rnk { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.22em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:4px; }
+.scard.rank1 .rnk { color:var(--gold); }
+.scard .name { font-family:'Bebas Neue',sans-serif; font-size:1.05rem; color:var(--text); letter-spacing:0.05em; line-height:1.1; min-height:1.1rem; word-break:break-word; margin-bottom:4px; }
+.scard.rank1 .name { color:var(--gold-light); font-size:1.15rem; }
+.scard .num { font-family:'Bebas Neue',sans-serif; font-size:1.55rem; color:var(--gold-light); letter-spacing:0.04em; line-height:1; }
+.scard.rank1 .num { font-size:1.75rem; color:var(--gold); }
+.scard .lbl { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; margin-top:4px; }
+
+/* STATS BAR */
+.stats-bar { display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem; padding:0.7rem 1rem; background:var(--ink2); border:0.5px solid var(--bdr2); border-radius:10px; flex-wrap:wrap; }
+.stat { flex:1; min-width:100px; }
+.stat-lbl { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; }
+.stat-val { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--text2); letter-spacing:0.04em; margin-top:2px; }
+.stat-val.gold { color:var(--gold-light); }
+
+/* RUNNERS GRID */
+.runner-header { display:grid; grid-template-columns: 28px 1fr 64px 72px; gap:0.5rem; padding:0 0.3rem 0.5rem; }
+.runner-header span { font-family:'DM Mono',monospace; font-size:8.5px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; }
+.runner-header .rh-count,
+.runner-header .rh-pct { text-align:center; }
+
+.runner-row { display:grid; grid-template-columns: 28px 1fr 64px 72px; gap:0.5rem; align-items:center; margin-bottom:0.38rem; }
+.rn-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--gold-dim); text-align:center; letter-spacing:0.04em; }
+.rn-input {
+  background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:7px; padding:9px 11px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:12px;
+  letter-spacing:0.03em; outline:none; width:100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-transform:uppercase;
+}
+.rn-input::placeholder { color:var(--muted); text-transform:none; }
+.rn-input:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.rn-count, .rn-pct {
+  background:var(--ink3); border:0.5px solid var(--bdr2);
+  border-radius:7px; padding:9px 6px;
+  color:var(--gold-light); font-family:'Bebas Neue',sans-serif; font-size:1.05rem;
+  letter-spacing:0.03em; text-align:center;
+  min-height:36px; display:flex; align-items:center; justify-content:center;
+  transition: color 0.3s, border-color 0.3s;
+}
+.rn-count.zero, .rn-pct.zero { color:var(--muted); }
+.rn-row.rank1 .rn-count,
+.rn-row.rank1 .rn-pct { border-color:var(--gold); color:var(--gold); }
+.rn-row.rank2 .rn-count,
+.rn-row.rank2 .rn-pct { border-color:rgba(201,168,76,0.5); color:var(--gold-light); }
+.rn-row.rank3 .rn-count,
+.rn-row.rank3 .rn-pct { border-color:rgba(201,168,76,0.3); color:var(--gold-light); }
+
+/* BUTTONS (media noise) */
+.btn-row { display:flex; gap:0.6rem; margin-top:0.9rem; }
+.btn {
+  flex:1; background:var(--ink4); border:0.5px solid var(--bdr2); border-radius:10px;
+  padding:13px; cursor:pointer; color:var(--text2);
+  font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.14em;
+  text-transform:uppercase; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn:hover { border-color:var(--muted); color:var(--text); }
+.btn-primary {
+  flex:2;
+  background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.08));
+  border:0.5px solid var(--gold);
+  color:var(--gold-light);
+  font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.12em;
+  text-transform:none;
+}
+.btn-primary:hover { background:linear-gradient(135deg,rgba(201,168,76,0.28),rgba(201,168,76,0.14)); }
+.btn-primary:disabled { opacity:0.55; cursor:not-allowed; }
+.btn-primary.loading { animation: pulseGold 1.2s ease-in-out infinite; }
+.spinner { width:14px; height:14px; border:1.5px solid rgba(201,168,76,0.25); border-top-color:var(--gold); border-radius:50%; animation: spin 0.8s linear infinite; display:inline-block; }
+
+/* SETTINGS / API KEY */
+.settings-toggle {
+  font-family:'DM Mono',monospace; font-size:9px; color:var(--gold-dim);
+  cursor:pointer; letter-spacing:0.14em; text-transform:uppercase;
+  margin-top:1rem; display:inline-flex; align-items:center; gap:6px;
+  border:0.5px solid var(--bdr2); border-radius:6px; padding:6px 11px;
+  transition:all 0.2s; user-select:none;
+}
+.settings-toggle:hover { border-color:var(--gold-dim); color:var(--gold); }
+.settings-panel { display:none; margin-top:0.8rem; padding:1rem; background:var(--ink3); border:0.5px solid var(--bdr2); border-radius:10px; }
+.settings-panel.open { display:block; animation: fadeUp 0.3s ease both; }
+.settings-panel label { display:block; font-family:'DM Mono',monospace; font-size:8.5px; color:var(--muted); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:5px; }
+.settings-panel .hint { font-family:'DM Mono',monospace; font-size:9.5px; color:var(--muted2); letter-spacing:0.03em; margin-top:8px; line-height:1.55; }
+.settings-panel .hint a { color:var(--gold-dim); text-decoration:none; border-bottom:0.5px dashed var(--gold-dim); }
+.settings-panel .hint a:hover { color:var(--gold); }
+.key-row { display:flex; gap:0.4rem; }
+.key-input {
+  flex:1; background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:7px; padding:9px 11px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:11px;
+  outline:none; letter-spacing:0.02em;
+}
+.key-input:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.model-row { margin-top:0.7rem; }
+
+/* MODE TOGGLE */
+.mode-toggle {
+  display:flex; gap:4px; background:var(--ink3); border:0.5px solid var(--bdr2);
+  border-radius:10px; padding:4px; margin-bottom:0.95rem;
+}
+.mode-pill {
+  flex:1; text-align:center; padding:9px 10px; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--muted); border-radius:7px;
+  transition: all 0.2s; user-select:none;
+}
+.mode-pill:hover { color:var(--text2); }
+.mode-pill.active {
+  background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.08));
+  color:var(--gold-light); box-shadow: inset 0 0 0 0.5px var(--gold);
+}
+.mode-pill .tag { display:block; font-size:7.5px; letter-spacing:0.16em; color:var(--gold-dim); margin-top:2px; }
+.mode-pill.active .tag { color:var(--gold); }
+
+/* MANUAL MODE PANEL */
+.manual-panel { display:none; margin-top:0.9rem; }
+.manual-panel.open { display:block; animation: fadeUp 0.3s ease both; }
+.manual-step { margin-bottom:0.95rem; }
+.manual-step:last-child { margin-bottom:0; }
+.manual-step-label {
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.16em;
+  color:var(--gold-dim); text-transform:uppercase; margin-bottom:7px;
+  display:flex; align-items:center; gap:8px;
+}
+.manual-step-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:18px; height:18px; border-radius:50%; background:rgba(201,168,76,0.14);
+  border:0.5px solid var(--gold-dim); color:var(--gold);
+  font-family:'Bebas Neue',sans-serif; font-size:10.5px; letter-spacing:0;
+}
+.manual-textarea {
+  width:100%; min-height:104px; background:var(--ink4); border:0.5px solid var(--bdr);
+  border-radius:8px; padding:10px 12px;
+  color:var(--text); font-family:'DM Mono',monospace; font-size:11px;
+  line-height:1.55; outline:none; resize:vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.manual-textarea:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.manual-textarea::placeholder { color:var(--muted); }
+
+/* STATUS MESSAGE */
+.status { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted2); letter-spacing:0.05em; margin-top:0.7rem; text-align:center; min-height:14px; }
+.status.ok { color:var(--green); }
+.status.err { color:var(--red); }
+.status.warn { color:var(--amber); }
+
+/* ═══════════════════════════════════════════════════
+   EV CALCULATOR (trimmed — fixed params & odds matrix hidden)
+   ═══════════════════════════════════════════════════ */
+
+/* STAT CARDS (shared) */
+.ev-scard { background:var(--ink3); border:0.5px solid var(--bdr2); border-radius:11px; padding:0.9rem 1rem; text-align:center; animation:fadeUp 0.5s ease both; }
+.ev-scard .num { font-family:'Bebas Neue',sans-serif; font-size:1.75rem; color:var(--gold-light); letter-spacing:0.04em; line-height:1; transition:color 0.3s; }
+.ev-scard .lbl { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; margin-top:5px; }
+
+/* RESULT PANEL */
+.rpanel { background:var(--ink2); border:0.5px solid var(--gold-dim); border-radius:16px; padding:1.6rem 1.8rem; margin-bottom:0.85rem; position:relative; overflow:hidden; animation:fadeUp 0.45s ease both; }
+.rpanel::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.rpanel::after  { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.05) 0%,transparent 60%); pointer-events:none; }
+.result-top { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.ev-lbl { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:2px; }
+.ev-big { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.45rem,8.4vw,4.2rem); line-height:1; letter-spacing:0.02em; transition:color 0.35s; }
+.vbadge { display:inline-block; padding:7px 20px; border-radius:8px; font-family:'DM Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; border:0.5px solid transparent; transition:all 0.35s; }
+.vsub { font-size:11px; font-family:'DM Mono',monospace; margin-top:6px; transition:color 0.35s; }
+.min-odds-box { margin-top:1.4rem; padding-top:1.4rem; border-top:0.5px solid var(--bdr2); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.mo-lbl { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:4px; }
+.mo-val { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:0.04em; color:var(--gold-light); transition:color 0.3s; }
+.mo-sub { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted2); margin-top:2px; }
+
+/* SLIDERS — EV calculator */
+.sblock { margin-bottom:1.4rem; }
+.sblock:last-of-type { margin-bottom:0; }
+.shdr { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px; }
+.sname { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted2); letter-spacing:0.08em; text-transform:uppercase; }
+.sread { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:var(--gold-light); letter-spacing:0.04em; }
+.rwrap { position:relative; }
+.tfill { height:3px; border-radius:2px; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); margin-bottom:-3px; pointer-events:none; transition:width 0.06s; }
+input[type=range].ev-range {
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:3px; border-radius:2px;
+  background:var(--ink5); outline:none; cursor:pointer; display:block;
+}
+input[type=range].ev-range::-webkit-slider-thumb {
+  -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+  background:var(--gold); border:2.5px solid var(--ink);
+  box-shadow:0 0 10px rgba(201,168,76,0.45); cursor:pointer; transition:transform 0.15s,box-shadow 0.15s;
+}
+input[type=range].ev-range::-webkit-slider-thumb:active { transform:scale(1.28); box-shadow:0 0 18px rgba(201,168,76,0.7); }
+input[type=range].ev-range::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:var(--gold); border:2.5px solid var(--ink); cursor:pointer; }
+
+.slider-hint { display:flex; justify-content:space-between; margin-top:6px; }
+.slider-hint span { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+/* DIVIDER */
+.divider { height:0.5px; background:var(--bdr2); margin:1rem 0; }
+
+/* ═══════════════════════════════════════════════════
+   PARLAY SECTION
+   ═══════════════════════════════════════════════════ */
+
+/* Bet type pills */
+.bet-type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin-bottom:1.4rem; }
+.bet-pill { background:var(--ink4); border:0.5px solid var(--bdr2); border-radius:10px; padding:0.75rem 0.5rem; text-align:center; cursor:pointer; transition:all 0.2s; user-select:none; }
+.bet-pill:hover { border-color:var(--gold-dim); background:var(--ink3); }
+.bet-pill.active { background:rgba(201,168,76,0.10); border-color:var(--gold); box-shadow:0 0 14px rgba(201,168,76,0.15); }
+.bet-pill .bp-name { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--text); letter-spacing:0.06em; line-height:1; }
+.bet-pill.active .bp-name { color:var(--gold-light); }
+.bet-pill .bp-info { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); margin-top:4px; line-height:1.4; }
+.bet-pill.active .bp-info { color:var(--gold-dim); }
+
+/* Split Unit Selector */
+.unit-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.2rem; }
+.unit-pool { background: var(--ink3); border-radius: 10px; padding: 0.85rem 0.9rem; border: 0.5px solid var(--bdr2); }
+.unit-pool-tag { display: inline-flex; align-items: center; gap: 5px; font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.6rem; }
+.unit-pool-tag.win-tag  { color: var(--blue); }
+.unit-pool-tag.place-tag { color: var(--green); }
+.unit-pool-tag .tag-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+.unit-pool-tag.win-tag .tag-dot  { background: var(--blue); }
+.unit-pool-tag.place-tag .tag-dot { background: var(--green); }
+
+.unit-btns { display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.5rem; }
+.unit-btn { font-family:'DM Mono',monospace; font-size:10px; background:var(--ink4); border:0.5px solid var(--bdr2); border-radius:6px; padding:5px 9px; cursor:pointer; color:var(--text2); transition:all 0.18s; }
+.unit-btn:hover { border-color:var(--gold-dim); color:var(--text); }
+.unit-btn.active.win-active  { background:rgba(58,142,232,0.12); border-color:rgba(58,142,232,0.55); color:var(--blue); }
+.unit-btn.active.place-active { background:rgba(46,204,138,0.12); border-color:rgba(46,204,138,0.55); color:var(--green); }
+
+.unit-custom-wrap { display:flex; align-items:center; gap:0.4rem; }
+.unit-custom-wrap label { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); }
+.unit-custom { width:52px; background:var(--ink4); border:0.5px solid var(--bdr); border-radius:6px; padding:5px 7px; color:var(--text); font-family:'DM Mono',monospace; font-size:10px; text-align:center; outline:none; -moz-appearance:textfield; }
+.unit-custom::-webkit-outer-spin-button, .unit-custom::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.unit-custom.win-custom:focus  { border-color:rgba(58,142,232,0.7); box-shadow:0 0 7px rgba(58,142,232,0.2); }
+.unit-custom.place-custom:focus { border-color:rgba(46,204,138,0.7); box-shadow:0 0 7px rgba(46,204,138,0.2); }
+
+.stake-display { background: var(--ink3); border: 0.5px solid var(--bdr2); border-radius: 10px; padding: 0.8rem 1.1rem; margin-bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+.stake-col { display: flex; flex-direction: column; }
+.stake-lbl { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:3px; }
+.stake-val { font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.06em; }
+.stake-val.win-stake   { color: var(--blue); }
+.stake-val.place-stake { color: var(--green); }
+.stake-val.total-stake { color: var(--gold-light); }
+.stake-meta { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted2); margin-top:2px; }
+
+/* Odds input grid */
+.odds-grid-header { display:grid; grid-template-columns:80px 1fr 1fr; gap:0.6rem; margin-bottom:0.5rem; padding:0 0.1rem; }
+.odds-grid-header span { font-family:'DM Mono',monospace; font-size:8.5px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; text-align:center; }
+.odds-grid-header span:first-child { text-align:left; }
+
+.odds-row { display:grid; grid-template-columns:80px 1fr 1fr; gap:0.6rem; margin-bottom:0.5rem; align-items:center; }
+.odds-row-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--text2); letter-spacing:0.06em; }
+.odds-row-label span { display:block; font-size:8px; color:var(--muted); margin-top:2px; }
+
+.odds-input { background:var(--ink4); border:0.5px solid var(--bdr); border-radius:8px; padding:10px 12px; color:var(--text); font-family:'DM Mono',monospace; font-size:13px; text-align:center; outline:none; width:100%; -moz-appearance:textfield; transition:border-color 0.2s, box-shadow 0.2s; }
+.odds-input::-webkit-outer-spin-button,
+.odds-input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.odds-input:focus { border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.22); }
+.odds-input.win-input:focus   { border-color:var(--blue);  box-shadow:0 0 8px rgba(58,142,232,0.22); }
+.odds-input.place-input:focus { border-color:var(--green); box-shadow:0 0 8px rgba(46,204,138,0.22); }
+.odds-input::placeholder { color:var(--muted); }
+
+.win-col-hdr   { color:#3A8EE877 !important; }
+.place-col-hdr { color:#2ECC8A77 !important; }
+
+.parlay-result { background:var(--ink2); border:0.5px solid var(--gold-dim); border-radius:16px; padding:1.5rem 1.6rem; position:relative; overflow:hidden; }
+.parlay-result::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+
+.result-split { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.2rem; }
+.result-card { background:var(--ink3); border-radius:12px; padding:1.1rem; border:0.5px solid rgba(255,255,255,0.05); }
+.result-card.win-card   { border-color:rgba(58,142,232,0.25); }
+.result-card.place-card { border-color:rgba(46,204,138,0.25); }
+.rc-label { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:6px; }
+.rc-label.win-lbl   { color:#3A8EE899; }
+.rc-label.place-lbl { color:#2ECC8A99; }
+.rc-amount { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.04em; line-height:1; transition:color 0.3s; }
+.rc-amount.win-amt   { color:var(--blue); }
+.rc-amount.place-amt { color:var(--green); }
+.rc-profit { font-family:'DM Mono',monospace; font-size:10px; margin-top:5px; transition:color 0.3s; }
+
+.breakdown { border-top:0.5px solid var(--bdr2); padding-top:1rem; margin-top:0.2rem; }
+.brow { display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; border-bottom:0.5px solid rgba(255,255,255,0.03); }
+.brow:last-child { border-bottom:none; }
+.brow-lbl { font-family:'DM Mono',monospace; font-size:9.5px; color:var(--muted2); letter-spacing:0.05em; }
+.brow-val { font-family:'DM Mono',monospace; font-size:10px; color:var(--text2); letter-spacing:0.04em; }
+.brow-val.neg  { color:var(--red); }
+.brow-val.pos  { color:var(--green); }
+.brow-val.gold { color:var(--gold-light); }
+
+.combo-toggle { font-family:'DM Mono',monospace; font-size:9px; color:var(--gold-dim); cursor:pointer; letter-spacing:0.1em; text-transform:uppercase; margin-top:0.8rem; display:inline-flex; align-items:center; gap:5px; border:0.5px solid var(--bdr2); border-radius:6px; padding:5px 10px; transition:all 0.2s; }
+.combo-toggle:hover { border-color:var(--gold-dim); color:var(--gold); }
+.combo-table { margin-top:0.8rem; display:none; }
+.combo-table.open { display:block; }
+.ctbl { width:100%; border-collapse:collapse; }
+.ctbl th { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.12em; color:var(--muted); text-transform:uppercase; padding:0 8px 8px; text-align:left; border-bottom:0.5px solid var(--bdr2); }
+.ctbl td { padding:6px 8px; font-family:'DM Mono',monospace; font-size:10px; border-bottom:0.5px solid rgba(255,255,255,0.03); color:var(--text2); }
+.ctbl tr:last-child td { border-bottom:none; }
+
+/* FOOTER */
+.footer { text-align:center; margin-top:2rem; padding-top:1.2rem; border-top:0.5px solid var(--bdr2); }
+.footer p { font-family:'DM Mono',monospace; font-size:9.5px; color:var(--muted); letter-spacing:0.07em; line-height:1.9; }
+.footer .brand { color:var(--gold-dim); margin-top:5px; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; }
+
+@media (max-width: 520px) {
+  .app { padding:1.4rem 1rem 3rem; }
+  .g3 { gap:0.5rem; }
+  .scard { padding:0.75rem 0.5rem; min-height:100px; }
+  .scard .name { font-size:0.92rem; }
+  .scard.rank1 .name { font-size:1rem; }
+  .scard .num { font-size:1.3rem; }
+  .scard.rank1 .num { font-size:1.45rem; }
+  .sel-grid { grid-template-columns: 1fr 1fr; gap:0.5rem; }
+  .runner-header, .runner-row { grid-template-columns: 24px 1fr 54px 60px; gap:0.35rem; }
+  .rn-input { font-size:11px; padding:8px 9px; }
+  .rn-count, .rn-pct { font-size:0.95rem; padding:7px 4px; }
+  .stats-bar { gap:0.4rem; }
+  .k-grid { grid-template-columns: 1fr; gap:0.5rem; }
+  .k-out-grid { grid-template-columns: 1fr; }
+  .k-final { grid-template-columns: 1fr 1fr 1fr; gap:0.35rem; padding: 0.9rem 0.8rem; }
+  .k-final-val { font-size:1.35rem; }
+  .k-bet-grid { grid-template-columns: repeat(2,1fr); }
+  .ev-scard .num { font-size:1.5rem; }
+  .rpanel { padding:1.3rem 1.2rem; }
+  .min-odds-box { flex-direction:column; gap:0.7rem; }
+  .bet-type-grid { grid-template-columns:repeat(2,1fr); }
+  .result-split { grid-template-columns:1fr; }
+  .odds-row, .odds-grid-header { grid-template-columns:65px 1fr 1fr; }
+  .unit-split-grid { grid-template-columns:1fr; }
+  .stake-display { grid-template-columns:1fr 1fr 1fr; gap:0.3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ═══════════════════════════════════════════════
+       MASTER HEADER · S_SRCS LOGO
+       ═══════════════════════════════════════════════ -->
+  <div class="master-header">
+    <svg class="master-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E8C96A"/>
+          <stop offset="1" stop-color="#C9A84C"/>
+        </linearGradient>
+        <linearGradient id="sgd" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#C9A84C"/>
+          <stop offset="1" stop-color="#7A6330"/>
+        </linearGradient>
+      </defs>
+      <linearGradient id="svr" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#C0C0C0" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#D8D8D8" stop-opacity="1"/>
+        <stop offset="1" stop-color="#C0C0C0" stop-opacity="0"/>
+      </linearGradient>
+      <circle cx="60" cy="60" r="56" fill="none" stroke="url(#sgd)" stroke-width="0.6" opacity="0.8"/>
+      <circle cx="60" cy="60" r="49" fill="none" stroke="url(#sg)" stroke-width="1.1" opacity="0.55"/>
+      <text x="60" y="72" font-family="Georgia, serif" font-size="62" font-weight="700" text-anchor="middle" fill="url(#sg)">S</text>
+      <line x1="30" y1="84" x2="90" y2="84" stroke="url(#svr)" stroke-width="0.9"/>
+      <text x="60" y="98" font-family="DM Mono, monospace" font-size="9" letter-spacing="3" text-anchor="middle" fill="#7A6330">SRCS</text>
+    </svg>
+    <p class="master-eyebrow">SRCS Labs · Bookies Bag</p>
+    <div class="master-title">MN <span class="amp">·</span> <em>SRCS Labs</em></div>
+    <div class="gold-line"></div>
+    <p class="master-sub">Kelly Bet Sizer · Media Noise Visibility · EV &amp; Parlay Calculator</p>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 1 · KELLY CRITERION (NEW)
+       ═══════════════════════════════════════════════ -->
+
+  <div class="header" style="margin-bottom:1rem;">
+    <p class="eyebrow">Bet Sizing · Bankroll Management</p>
+    <div class="h1">Kelly <em>Criterion</em></div>
+    <div class="gold-line"></div>
+    <p class="hsub">Proportional Stake Allocator · Conservative · Balanced · Growth</p>
+  </div>
+
+  <div class="panel" style="animation-delay:0.05s;">
+    <div class="ptitle">Inputs</div>
+
+    <div class="k-grid">
+      <div class="k-block">
+        <label>Betting Balance</label>
+        <div class="k-input-prefix">
+          <input type="number" class="k-input" id="kBalance" min="0" step="10" value="1000" inputmode="decimal">
+        </div>
+      </div>
+      <div class="k-block">
+        <label>Risk Strategy</label>
+        <select class="k-sel" id="kStrategy">
+          <option value="conservative">Conservative · ¼ Kelly</option>
+          <option value="balanced" selected>Balanced · ½ Kelly</option>
+          <option value="growth">Growth · Full Kelly</option>
+        </select>
+      </div>
+      <div class="k-block">
+        <label>Currency</label>
+        <select class="k-sel" id="kCurrency">
+          <option value="AUD">AUD $</option>
+          <option value="HKD">HKD $</option>
+          <option value="USD">USD $</option>
+          <option value="GBP">GBP £</option>
+          <option value="EUR">EUR €</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="k-slider-block">
+      <div class="k-slider-hdr">
+        <span class="k-slider-name">Winning Percentage</span>
+        <span class="k-slider-read" id="kWinRead">29.0%</span>
+      </div>
+      <div class="k-rwrap">
+        <div class="k-tfill" id="kWinTF" style="width:29%;"></div>
+        <input type="range" min="1" max="100" value="29" step="0.5" id="kWinSlider" class="k-range">
+      </div>
+      <div class="k-slider-hint">
+        <span>1% — longshot</span>
+        <span>100% — certain</span>
+      </div>
+    </div>
+
+    <div class="k-out-grid">
+      <div class="k-out-box">
+        <div class="k-out-lbl">Kelly Percentage</div>
+        <div class="k-out-val" id="kKellyPct">14.50%</div>
+        <div class="k-out-sub" id="kKellyFormula">½ × 29.0% (Balanced)</div>
+      </div>
+      <div class="k-out-box">
+        <div class="k-out-lbl">Recommended Stake</div>
+        <div class="k-out-val" id="kStake">$145.00</div>
+        <div class="k-out-sub" id="kStakeFormula">14.50% of $1,000.00</div>
+      </div>
+    </div>
+
+    <div class="k-bet-title">Bet Type · Unit Cost Selector</div>
+    <div class="k-bet-grid" id="kBetGrid"></div>
+
+    <div class="k-final">
+      <div class="k-final-col">
+        <div class="k-final-lbl">Cost Per Unit</div>
+        <div class="k-final-val" id="kUnitCost">$1.00</div>
+        <div class="k-final-sub" id="kBetTypeName">Win</div>
+      </div>
+      <div class="k-final-col">
+        <div class="k-final-lbl">Units Affordable</div>
+        <div class="k-final-val" id="kUnits">145</div>
+        <div class="k-final-sub">whole units</div>
+      </div>
+      <div class="k-final-col">
+        <div class="k-final-lbl">Total Outlay</div>
+        <div class="k-final-val" id="kOutlay">$145.00</div>
+        <div class="k-final-sub" id="kOutlaySub">whole-unit spend</div>
+      </div>
+    </div>
+
+    <div class="k-note">
+      Simple proportional model · Kelly % = Win % × (¼ · ½ · 1) · Stake applies to any unit-priced pool · Bankroll only — not financial advice
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION BREAK
+       ═══════════════════════════════════════════════ -->
+  <div class="section-break">
+    <div class="section-break-line"></div>
+    <div class="section-break-label">✦ Media Noise Visibility</div>
+    <div class="section-break-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 2 · MEDIA NOISE (preserved in full)
+       ═══════════════════════════════════════════════ -->
+
+  <div class="header">
+    <p class="eyebrow">SRCS Labs · Internet Mention Analytics · v1.0</p>
+    <div class="h1">MN <em>Media Noise</em></div>
+    <div class="gold-line"></div>
+    <p class="hsub">Live 48-Hour Horse Name Visibility · Claude Web Search Engine</p>
+  </div>
+
+  <!-- TRACK + RACE SELECTORS -->
+  <div class="panel" style="animation-delay:0.05s;">
+    <div class="ptitle">Meeting Details</div>
+    <div class="sel-grid">
+      <div class="sel-block">
+        <label>Track</label>
+        <select class="sel" id="trackSel">
+          <option value="Sha Tin">Sha Tin</option>
+          <option value="Happy Valley">Happy Valley</option>
+          <option value="Randwick">Randwick</option>
+          <option value="Rosehill">Rosehill</option>
+          <option value="Flemington">Flemington</option>
+          <option value="Caulfield">Caulfield</option>
+          <option value="Doomben">Doomben</option>
+          <option value="Eagle Farm">Eagle Farm</option>
+          <option value="Morphettville">Morphettville</option>
+          <option value="Ascot">Ascot</option>
+          <option value="Newcastle">Newcastle</option>
+          <option value="Scone">Scone</option>
+        </select>
+      </div>
+      <div class="sel-block">
+        <label>Race Number</label>
+        <select class="sel" id="raceSel">
+          <option value="R1">R1</option>
+          <option value="R2">R2</option>
+          <option value="R3">R3</option>
+          <option value="R4">R4</option>
+          <option value="R5">R5</option>
+          <option value="R6">R6</option>
+          <option value="R7">R7</option>
+          <option value="R8">R8</option>
+          <option value="R9">R9</option>
+          <option value="R10">R10</option>
+          <option value="R11">R11</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 3 LEADERBOARD -->
+  <div class="panel" style="animation-delay:0.1s;">
+    <div class="ptitle">Top 3 · Highest Media Noise</div>
+    <div class="g3">
+      <div class="scard rank2" id="podium2">
+        <div class="rnk">2nd</div>
+        <div class="name" id="p2name">—</div>
+        <div class="num" id="p2pct">—</div>
+        <div class="lbl" id="p2count">— mentions</div>
+      </div>
+      <div class="scard rank1" id="podium1">
+        <div class="rnk">1st</div>
+        <div class="name" id="p1name">—</div>
+        <div class="num" id="p1pct">—</div>
+        <div class="lbl" id="p1count">— mentions</div>
+      </div>
+      <div class="scard rank3" id="podium3">
+        <div class="rnk">3rd</div>
+        <div class="name" id="p3name">—</div>
+        <div class="num" id="p3pct">—</div>
+        <div class="lbl" id="p3count">— mentions</div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-lbl">Active Runners</div>
+        <div class="stat-val" id="statRunners">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Total Mentions</div>
+        <div class="stat-val gold" id="statTotal">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Last Refresh</div>
+        <div class="stat-val" id="statRefresh">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUNNERS INPUT -->
+  <div class="panel" style="animation-delay:0.15s;">
+    <div class="ptitle">Runners · Name · Mentions · % of Total</div>
+
+    <div class="mode-toggle" id="modeToggle">
+      <div class="mode-pill active" id="modeApi" data-mode="api">Live API<span class="tag">one-tap · paid</span></div>
+      <div class="mode-pill" id="modeManual" data-mode="manual">Manual<span class="tag">copy · paste · free</span></div>
+    </div>
+
+    <div class="runner-header">
+      <span>No.</span>
+      <span>Horse Name (max 21)</span>
+      <span class="rh-count">Count</span>
+      <span class="rh-pct">%</span>
+    </div>
+    <div id="runnersBox"></div>
+
+    <div class="btn-row" id="apiBtnRow">
+      <button class="btn" id="clearBtn">Clear Names</button>
+      <button class="btn btn-primary" id="refreshBtn">↻ Refresh Mention Counts</button>
+    </div>
+
+    <div class="manual-panel" id="manualPanel">
+      <div class="manual-step">
+        <div class="manual-step-label"><span class="manual-step-num">1</span> Copy prompt &amp; paste into your Claude chat</div>
+        <div class="btn-row">
+          <button class="btn" id="clearBtn2">Clear Names</button>
+          <button class="btn btn-primary" id="copyPromptBtn">⧉ Copy Prompt to Clipboard</button>
+        </div>
+      </div>
+      <div class="manual-step">
+        <div class="manual-step-label"><span class="manual-step-num">2</span> Paste Claude's JSON reply below</div>
+        <textarea class="manual-textarea" id="pasteBox" placeholder='{"HORSE ONE": 12, "HORSE TWO": 4, ...}' spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+      </div>
+      <div class="manual-step">
+        <div class="btn-row">
+          <button class="btn" id="clearPasteBtn">Clear Paste</button>
+          <button class="btn btn-primary" id="applyPasteBtn">✓ Apply Counts</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="statusMsg">Enter runner names, then tap Refresh.</div>
+
+    <span class="settings-toggle" id="settingsToggle">
+      <span id="settingsArrow">▶</span>
+      <span>API Key &amp; Engine Settings</span>
+    </span>
+    <div class="settings-panel" id="settingsPanel">
+      <label>Anthropic API Key (stored locally on this device only)</label>
+      <div class="key-row">
+        <input type="password" class="key-input" id="apiKey" placeholder="sk-ant-api03-...">
+        <button class="btn" style="flex:0 0 auto;padding:9px 14px;" id="showKeyBtn" type="button">Show</button>
+      </div>
+      <div class="model-row">
+        <label>Model</label>
+        <select class="sel" id="modelSel" style="margin-top:0;">
+          <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (recommended · fast · web search)</option>
+          <option value="claude-opus-4-6">Claude Opus 4.6 (slower · higher quality)</option>
+          <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (cheapest · fastest)</option>
+        </select>
+      </div>
+      <div class="hint">
+        Your key is kept in this browser's <code>localStorage</code> and is sent only to <code>api.anthropic.com</code> when you press Refresh.
+        Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.
+        Each refresh uses the model's built-in web search tool.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION BREAK
+       ═══════════════════════════════════════════════ -->
+  <div class="section-break">
+    <div class="section-break-line"></div>
+    <div class="section-break-label">✦ Expected Value Calculator</div>
+    <div class="section-break-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 3 · EV CALCULATOR
+       (Fixed Model Parameters panel — HIDDEN)
+       (Odds Reference Matrix panel — HIDDEN)
+       ═══════════════════════════════════════════════ -->
+
+  <div class="header">
+    <p class="eyebrow">SRCS Pre-Race Prediction Model · Hong Kong Racing</p>
+    <div class="h1">EV <em>Calculator</em></div>
+    <div class="gold-line"></div>
+    <p class="hsub">Spearman Rank Correlation Signal · Minimum Viable Odds Finder · v2.0</p>
+  </div>
+
+  <div class="g3" style="grid-template-columns:repeat(3,1fr);">
+    <div class="ev-scard" style="animation-delay:0.05s;">
+      <div class="num" id="sc-math">32.50%</div>
+      <div class="lbl">SRCS Signal ρ</div>
+    </div>
+    <div class="ev-scard" style="animation-delay:0.1s;">
+      <div class="num" id="sc-minodds">—</div>
+      <div class="lbl">Min Viable Odds</div>
+    </div>
+    <div class="ev-scard" style="animation-delay:0.15s;">
+      <div class="num" id="sc-edge">—</div>
+      <div class="lbl">Model Edge</div>
+    </div>
+  </div>
+
+  <div class="rpanel" style="animation-delay:0.2s;">
+    <div class="result-top">
+      <div>
+        <div class="ev-lbl">Expected Value per $1</div>
+        <div class="ev-big" id="evDisplay">+0.0¢</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="vbadge" id="verdictBadge">—</div>
+        <div class="vsub" id="verdictSub">slide to analyse</div>
+      </div>
+    </div>
+    <div class="min-odds-box">
+      <div>
+        <div class="mo-lbl">Minimum viable odds</div>
+        <div class="mo-val" id="moDecimal">—</div>
+        <div class="mo-sub" id="moSub">decimal · HK frac · traditional</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="mo-lbl">Break-even probability</div>
+        <div class="mo-val" id="moBreak">—</div>
+        <div class="mo-sub" id="moStatus">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDERS — fine-tuned precision from v2 -->
+  <div class="panel" style="animation-delay:0.25s;">
+    <div class="ptitle">Adjustable Parameters</div>
+
+    <!-- Spearman Signal — step 0.01 -->
+    <div class="sblock">
+      <div class="shdr">
+        <span class="sname">SRCS Spearman Math Signal ρ</span>
+        <span class="sread" id="mathOut">32.50%</span>
+      </div>
+      <div class="rwrap">
+        <div class="tfill" id="mathTF" style="width:27.5%;"></div>
+        <input type="range" min="5" max="65" value="32.5" step="0.01" id="mathS" class="ev-range">
+      </div>
+      <div class="slider-hint">
+        <span>5.00% — very weak signal</span>
+        <span>65.00% — very strong signal</span>
+      </div>
+    </div>
+
+    <!-- Decimal Odds — step 0.05 -->
+    <div class="sblock">
+      <div class="shdr">
+        <span class="sname">Decimal Odds Offered</span>
+        <span class="sread" id="oddsOut">$2.80</span>
+      </div>
+      <div class="rwrap">
+        <div class="tfill" id="oddsTF" style="width:18.5%;"></div>
+        <input type="range" min="110" max="2000" value="280" step="5" id="oddsS" class="ev-range">
+      </div>
+      <div class="slider-hint">
+        <span>$1.10 — odds-on</span>
+        <span>$20.00 — big outsider</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN per spec:  Fixed Model Parameters panel -->
+  <!-- HIDDEN per spec:  Odds Reference Matrix panel -->
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION BREAK
+       ═══════════════════════════════════════════════ -->
+  <div class="section-break">
+    <div class="section-break-line"></div>
+    <div class="section-break-label">✦ Multiplier Parlay Calculator</div>
+    <div class="section-break-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 4 · PARLAY CALCULATOR
+       ═══════════════════════════════════════════════ -->
+
+  <div class="header" style="margin-bottom:1.5rem;">
+    <p class="eyebrow">BET365 · Multiplier Parlay · All Combinations</p>
+    <div class="h1">Parlay <em>Calculator</em></div>
+    <div class="gold-line"></div>
+    <p class="hsub">Full Return Calculator · 17.5% Rake Applied · Win &amp; Place Returns</p>
+  </div>
+
+  <div class="panel" style="animation-delay:0.1s;">
+    <div class="ptitle">Select Parlay Type</div>
+    <div class="bet-type-grid" id="betTypeGrid"></div>
+
+    <div class="divider"></div>
+    <div class="ptitle" style="margin-top:1rem;">Unit Size — Win &amp; Place Independently</div>
+
+    <div class="unit-split-grid">
+      <div class="unit-pool">
+        <div class="unit-pool-tag win-tag"><span class="tag-dot"></span>Win Units</div>
+        <div class="unit-btns" id="winUnitBtns">
+          <div class="unit-btn win-active active" data-units="0.5">½</div>
+          <div class="unit-btn" data-units="1">1</div>
+          <div class="unit-btn" data-units="1.5">1½</div>
+          <div class="unit-btn" data-units="2">2</div>
+          <div class="unit-btn" data-units="3">3</div>
+        </div>
+        <div class="unit-custom-wrap">
+          <label>custom</label>
+          <input type="number" class="unit-custom win-custom" id="winUnitCustom"
+                 min="0.25" max="20" step="0.25" placeholder="—">
+        </div>
+      </div>
+
+      <div class="unit-pool">
+        <div class="unit-pool-tag place-tag"><span class="tag-dot"></span>Place Units</div>
+        <div class="unit-btns" id="placeUnitBtns">
+          <div class="unit-btn" data-units="0.5">½</div>
+          <div class="unit-btn place-active active" data-units="1">1</div>
+          <div class="unit-btn" data-units="1.5">1½</div>
+          <div class="unit-btn" data-units="2">2</div>
+          <div class="unit-btn" data-units="3">3</div>
+        </div>
+        <div class="unit-custom-wrap">
+          <label>custom</label>
+          <input type="number" class="unit-custom place-custom" id="placeUnitCustom"
+                 min="0.25" max="20" step="0.25" placeholder="—">
+        </div>
+      </div>
+    </div>
+
+    <div class="stake-display">
+      <div class="stake-col">
+        <div class="stake-lbl">Win Stake</div>
+        <div class="stake-val win-stake" id="winStakeVal">$—</div>
+        <div class="stake-meta" id="winStakeMeta">—</div>
+      </div>
+      <div class="stake-col">
+        <div class="stake-lbl">Place Stake</div>
+        <div class="stake-val place-stake" id="placeStakeVal">$—</div>
+        <div class="stake-meta" id="placeStakeMeta">—</div>
+      </div>
+      <div class="stake-col">
+        <div class="stake-lbl">Total Stake</div>
+        <div class="stake-val total-stake" id="totalStakeVal">$—</div>
+        <div class="stake-meta" id="totalStakeMeta">combined</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="panel" id="oddsPanel" style="animation-delay:0.15s;">
+    <div class="ptitle" id="oddsTitle">Race Odds — Win &amp; Place</div>
+
+    <div class="odds-grid-header">
+      <span>Runner</span>
+      <span class="win-col-hdr">Win Odds</span>
+      <span class="place-col-hdr">Place Odds</span>
+    </div>
+
+    <div id="oddsRows"></div>
+
+    <div style="margin-top:0.9rem;display:flex;gap:0.6rem;">
+      <button onclick="calculateParlay()" style="
+        flex:1; background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.08));
+        border:0.5px solid var(--gold); border-radius:10px; padding:13px; cursor:pointer;
+        color:var(--gold-light); font-family:'Bebas Neue',sans-serif; font-size:1.1rem;
+        letter-spacing:0.12em; transition:all 0.2s;"
+        onmouseover="this.style.background='linear-gradient(135deg,rgba(201,168,76,0.28),rgba(201,168,76,0.14))'"
+        onmouseout="this.style.background='linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.08))'">
+        Calculate Return
+      </button>
+      <button onclick="clearOdds()" style="
+        background:var(--ink4); border:0.5px solid var(--bdr2); border-radius:10px;
+        padding:13px 18px; cursor:pointer; color:var(--muted2);
+        font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; transition:all 0.2s;"
+        onmouseover="this.style.borderColor='var(--muted)';this.style.color='var(--text2)'"
+        onmouseout="this.style.borderColor='var(--bdr2)';this.style.color='var(--muted2)'">
+        Clear
+      </button>
+    </div>
+  </div>
+
+
+  <div class="panel" id="parlayResult" style="padding:0;border:none;background:transparent;animation-delay:0.2s;display:none;">
+    <div class="parlay-result">
+      <div class="result-split">
+        <div class="result-card win-card">
+          <div class="rc-label win-lbl">Win Return (net)</div>
+          <div class="rc-amount win-amt" id="winReturn">$0.00</div>
+          <div class="rc-profit" id="winProfit">—</div>
+        </div>
+        <div class="result-card place-card">
+          <div class="rc-label place-lbl">Place Return (net)</div>
+          <div class="rc-amount place-amt" id="placeReturn">$0.00</div>
+          <div class="rc-profit" id="placeProfit">—</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="brow"><span class="brow-lbl">Bet type</span>            <span class="brow-val gold" id="brBetType">—</span></div>
+        <div class="brow"><span class="brow-lbl">Total combinations</span>  <span class="brow-val" id="brCombos">—</span></div>
+        <div class="brow"><span class="brow-lbl">Win units</span>            <span class="brow-val" style="color:var(--blue)" id="brWinUnits">—</span></div>
+        <div class="brow"><span class="brow-lbl">Place units</span>          <span class="brow-val" style="color:var(--green)" id="brPlaceUnits">—</span></div>
+        <div class="brow"><span class="brow-lbl">Win stake</span>            <span class="brow-val" style="color:var(--blue)" id="brWinStake">—</span></div>
+        <div class="brow"><span class="brow-lbl">Place stake</span>          <span class="brow-val" style="color:var(--green)" id="brPlaceStake">—</span></div>
+        <div class="brow"><span class="brow-lbl">Total stake</span>          <span class="brow-val gold" id="brStake">—</span></div>
+        <div class="brow"><span class="brow-lbl">Win gross return</span>     <span class="brow-val" id="brWinGross">—</span></div>
+        <div class="brow"><span class="brow-lbl">Place gross return</span>   <span class="brow-val" id="brPlaceGross">—</span></div>
+        <div class="brow"><span class="brow-lbl">Win rake (17.5% of win stake)</span>  <span class="brow-val neg" id="brWinRake">—</span></div>
+        <div class="brow"><span class="brow-lbl">Place rake (17.5% of place stake)</span><span class="brow-val neg" id="brPlaceRake">—</span></div>
+        <div class="brow" style="padding-top:10px;border-top:0.5px solid var(--bdr2);margin-top:4px;">
+          <span class="brow-lbl" style="color:var(--text2);font-size:10px;">Win net profit / loss</span>
+          <span class="brow-val" id="brWinProfit" style="font-size:11px;">—</span>
+        </div>
+        <div class="brow">
+          <span class="brow-lbl" style="color:var(--text2);font-size:10px;">Place net profit / loss</span>
+          <span class="brow-val" id="brPlaceProfit" style="font-size:11px;">—</span>
+        </div>
+      </div>
+
+      <div class="combo-toggle" onclick="toggleComboTable()">
+        <span id="comboArrow">▶</span>
+        <span id="comboLabel">Show combination breakdown</span>
+      </div>
+      <div class="combo-table" id="comboTable">
+        <table class="ctbl">
+          <thead><tr><th>Type</th><th>Bets</th><th>Win Subtotal</th><th>Place Subtotal</th></tr></thead>
+          <tbody id="comboBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Kelly stakes reflect a simple proportional model · Media Noise counts are 48-hour visibility estimates<br>
+    EV uses SRCS Spearman signal · Parlay shows maximum potential returns with 17.5% rake on each pool stake<br>
+    For analytical reference only · Not financial advice · Bet responsibly</p>
+    <p class="brand">MN SRCS Labs · v1.3 — a product of SRCS Labs</p>
+  </div>
+
+</div><!-- /.app -->
+
+
+<script>
+/* ═══════════════════════════════════════════════════
+   MN SRCS LABS · v1.3
+   Unified script — Kelly · Media Noise · EV · Parlay
+   ═══════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════
+   A) KELLY CRITERION
+   ═══════════════════════════════════════════════════ */
+
+const K_STORAGE = 'mn_srcs_kelly_v1';
+
+const K_BET_TYPES = [
+  { id:'win',         name:'Win',                        cost:1, desc:'1 × Kelly %' },
+  { id:'place',       name:'Place',                      cost:1, desc:'1 × Kelly %' },
+  { id:'quinella',    name:'Quinella',                   cost:1, desc:'1 × Kelly %' },
+  { id:'quinPlace',   name:'Quinella Place',             cost:1, desc:'1 × Kelly %' },
+  { id:'duet3',       name:'Duet · 3 Horses',            cost:3, desc:'3 × Kelly %' },
+  { id:'boxTrifecta', name:'Box Trifecta · 3 Horses',    cost:6, desc:'6 × Kelly %' },
+];
+
+const K_STRATEGY_MULT = {
+  conservative: 0.25,
+  balanced:     0.50,
+  growth:       1.00
+};
+
+const K_CURRENCY_SYMBOL = {
+  AUD: 'A$',
+  HKD: 'HK$',
+  USD: 'US$',
+  GBP: '£',
+  EUR: '€'
+};
+
+let kState = {
+  balance:  1000,
+  winPct:   29,
+  strategy: 'balanced',
+  currency: 'AUD',
+  betType:  'win'
+};
+
+function kSave() {
+  try { localStorage.setItem(K_STORAGE, JSON.stringify(kState)); } catch(e) {}
+}
+function kLoad() {
+  try {
+    const s = localStorage.getItem(K_STORAGE);
+    if (!s) return;
+    const d = JSON.parse(s);
+    if (typeof d.balance === 'number' && d.balance >= 0) kState.balance = d.balance;
+    if (typeof d.winPct  === 'number' && d.winPct  >= 0) kState.winPct  = Math.max(0, Math.min(100, d.winPct));
+    if (d.strategy && K_STRATEGY_MULT.hasOwnProperty(d.strategy)) kState.strategy = d.strategy;
+    if (d.currency && K_CURRENCY_SYMBOL.hasOwnProperty(d.currency)) kState.currency = d.currency;
+    if (d.betType && K_BET_TYPES.find(b => b.id === d.betType)) kState.betType = d.betType;
+  } catch(e) {}
+}
+
+function kCurSym() { return K_CURRENCY_SYMBOL[kState.currency] || '$'; }
+function kFmtMoney(v) {
+  if (!isFinite(v)) return kCurSym() + '—';
+  const sign = v < 0 ? '-' : '';
+  const abs = Math.abs(v);
+  return sign + kCurSym() + abs.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function kStrategyLabel() {
+  if (kState.strategy === 'conservative') return 'Conservative · ¼ Kelly';
+  if (kState.strategy === 'growth')       return 'Growth · Full Kelly';
+  return 'Balanced · ½ Kelly';
+}
+function kStrategyShort() {
+  if (kState.strategy === 'conservative') return 'Conservative';
+  if (kState.strategy === 'growth')       return 'Growth';
+  return 'Balanced';
+}
+function kStrategyFrac() {
+  if (kState.strategy === 'conservative') return '¼';
+  if (kState.strategy === 'growth')       return '1';
+  return '½';
+}
+
+function kCompute() {
+  const winFrac   = Math.max(0, Math.min(100, kState.winPct)) / 100;
+  const mult      = K_STRATEGY_MULT[kState.strategy] || 0.5;
+  const kellyFrac = winFrac * mult;
+  const stake     = kState.balance * kellyFrac;
+  const bet       = K_BET_TYPES.find(b => b.id === kState.betType) || K_BET_TYPES[0];
+  const unitsRaw  = bet.cost > 0 ? stake / bet.cost : 0;
+  const unitsWhole = Math.floor(unitsRaw);
+  const outlay     = unitsWhole * bet.cost;
+  return { winFrac, mult, kellyFrac, stake, bet, unitsRaw, unitsWhole, outlay };
+}
+
+function kRender() {
+  const r = kCompute();
+
+  // Slider readout + fill
+  const win = kState.winPct;
+  document.getElementById('kWinRead').textContent = win.toFixed(1) + '%';
+  document.getElementById('kWinTF').style.width   = win + '%';
+
+  // Kelly % output
+  document.getElementById('kKellyPct').textContent =
+    (r.kellyFrac * 100).toFixed(2) + '%';
+  document.getElementById('kKellyFormula').textContent =
+    kStrategyFrac() + ' × ' + win.toFixed(1) + '% (' + kStrategyShort() + ')';
+
+  // Stake output
+  document.getElementById('kStake').textContent = kFmtMoney(r.stake);
+  document.getElementById('kStakeFormula').textContent =
+    (r.kellyFrac * 100).toFixed(2) + '% of ' + kFmtMoney(kState.balance);
+
+  // Bet-type pills (ensure active reflects state)
+  document.querySelectorAll('.k-bet-pill').forEach(el => {
+    el.classList.toggle('active', el.dataset.betType === kState.betType);
+  });
+
+  // Final row
+  document.getElementById('kUnitCost').textContent    = kFmtMoney(r.bet.cost);
+  document.getElementById('kBetTypeName').textContent = r.bet.name;
+  document.getElementById('kUnits').textContent       = r.unitsWhole.toLocaleString();
+  document.getElementById('kOutlay').textContent      = kFmtMoney(r.outlay);
+  document.getElementById('kOutlaySub').textContent   =
+    r.unitsWhole + ' × ' + kFmtMoney(r.bet.cost);
+}
+
+function kBuildBetPills() {
+  const grid = document.getElementById('kBetGrid');
+  grid.innerHTML = '';
+  K_BET_TYPES.forEach(bt => {
+    const pill = document.createElement('div');
+    pill.className = 'k-bet-pill' + (bt.id === kState.betType ? ' active' : '');
+    pill.dataset.betType = bt.id;
+    pill.innerHTML =
+      '<div class="k-bet-name">' + bt.name + '</div>' +
+      '<div class="k-bet-cost">' + kFmtMoney(bt.cost) + ' / unit · ' + bt.desc + '</div>';
+    pill.addEventListener('click', () => {
+      kState.betType = bt.id;
+      kSave(); kRender();
+    });
+    grid.appendChild(pill);
+  });
+}
+
+function kWire() {
+  // Balance
+  const balEl = document.getElementById('kBalance');
+  balEl.value = kState.balance;
+  balEl.addEventListener('input', function() {
+    const v = parseFloat(this.value);
+    kState.balance = (isFinite(v) && v >= 0) ? v : 0;
+    kSave(); kRender();
+  });
+
+  // Strategy
+  const stratEl = document.getElementById('kStrategy');
+  stratEl.value = kState.strategy;
+  stratEl.addEventListener('change', function() {
+    kState.strategy = this.value;
+    kSave(); kRender();
+  });
+
+  // Currency
+  const curEl = document.getElementById('kCurrency');
+  curEl.value = kState.currency;
+  curEl.addEventListener('change', function() {
+    kState.currency = this.value;
+    kSave(); kBuildBetPills(); kRender();
+  });
+
+  // Win % slider
+  const winEl = document.getElementById('kWinSlider');
+  winEl.value = kState.winPct;
+  winEl.addEventListener('input', function() {
+    const v = parseFloat(this.value);
+    kState.winPct = isFinite(v) ? v : 0;
+    kSave(); kRender();
+  });
+}
+
+/* Init Kelly */
+kLoad();
+kBuildBetPills();
+kWire();
+kRender();
+
+
+/* ═══════════════════════════════════════════════════
+   B) MEDIA NOISE (preserved from v1.0)
+   ═══════════════════════════════════════════════════ */
+
+const MAX_RUNNERS = 18;
+const MAX_NAME_LEN = 21;
+const STORAGE_KEY = 'mn_media_noise_v1';
+
+let state = {
+  track: 'Sha Tin',
+  race: 'R1',
+  runners: Array.from({length: MAX_RUNNERS}, () => ({ name:'', count:null })),
+  lastRefresh: null
+};
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      track: state.track, race: state.race,
+      runners: state.runners, lastRefresh: state.lastRefresh
+    }));
+  } catch(e) {}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (!s) return;
+    const d = JSON.parse(s);
+    if (d.track) state.track = d.track;
+    if (d.race)  state.race  = d.race;
+    if (Array.isArray(d.runners)) {
+      for (let i=0; i<MAX_RUNNERS; i++) {
+        if (d.runners[i]) state.runners[i] = { name: d.runners[i].name||'', count: (d.runners[i].count ?? null) };
+      }
+    }
+    if (d.lastRefresh) state.lastRefresh = d.lastRefresh;
+  } catch(e) {}
+}
+
+function getApiKey()   { try { return localStorage.getItem('mn_api_key')   || ''; } catch(e) { return ''; } }
+function setApiKey(k)  { try { localStorage.setItem('mn_api_key', k||''); } catch(e) {} }
+function getModel()    { try { return localStorage.getItem('mn_model') || 'claude-sonnet-4-6'; } catch(e) { return 'claude-sonnet-4-6'; } }
+function setModel(m)   { try { localStorage.setItem('mn_model', m||'claude-sonnet-4-6'); } catch(e) {} }
+function getMode()     { try { const m = localStorage.getItem('mn_mode'); return (m === 'manual') ? 'manual' : 'api'; } catch(e) { return 'api'; } }
+function setMode(m)    { try { localStorage.setItem('mn_mode', (m === 'manual' ? 'manual' : 'api')); } catch(e) {} }
+
+function buildRunners() {
+  const box = document.getElementById('runnersBox');
+  box.innerHTML = '';
+  for (let i=0; i<MAX_RUNNERS; i++) {
+    const row = document.createElement('div');
+    row.className = 'runner-row';
+    row.id = 'row'+(i+1);
+    row.innerHTML = `
+      <div class="rn-num">${String(i+1).padStart(2,'0')}</div>
+      <input type="text" class="rn-input" id="name${i+1}" maxlength="${MAX_NAME_LEN}"
+             placeholder="Runner ${i+1}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <div class="rn-count zero" id="count${i+1}">—</div>
+      <div class="rn-pct zero" id="pct${i+1}">—</div>
+    `;
+    box.appendChild(row);
+  }
+  for (let i=0; i<MAX_RUNNERS; i++) {
+    const el = document.getElementById('name'+(i+1));
+    if (el) el.value = state.runners[i].name;
+    el.addEventListener('input', function(){
+      state.runners[i].name = this.value.slice(0, MAX_NAME_LEN).toUpperCase();
+      if (this.value !== state.runners[i].name) this.value = state.runners[i].name;
+      saveState();
+      renderLeaderboard();
+    });
+  }
+}
+
+function renderLeaderboard() {
+  const active = state.runners
+    .map((r, idx) => ({ ...r, idx, pos: idx+1 }))
+    .filter(r => r.name && r.name.trim().length > 0);
+
+  const total = active.reduce((acc, r) => acc + (r.count || 0), 0);
+
+  const withPct = active.map(r => ({
+    ...r,
+    pct: (total > 0 && r.count != null) ? (r.count / total) * 100 : 0
+  }));
+
+  for (let i=0; i<MAX_RUNNERS; i++) {
+    const countEl = document.getElementById('count'+(i+1));
+    const pctEl   = document.getElementById('pct'+(i+1));
+    const rowEl   = document.getElementById('row'+(i+1));
+    if (!countEl || !pctEl || !rowEl) continue;
+    rowEl.classList.remove('rank1','rank2','rank3');
+    const r = state.runners[i];
+    const isActive = r.name && r.name.trim().length > 0;
+    if (!isActive) {
+      countEl.textContent = '—'; countEl.classList.add('zero');
+      pctEl.textContent   = '—'; pctEl.classList.add('zero');
+      continue;
+    }
+    if (r.count == null) {
+      countEl.textContent = '—'; countEl.classList.add('zero');
+      pctEl.textContent   = '—'; pctEl.classList.add('zero');
+      continue;
+    }
+    countEl.textContent = r.count;
+    countEl.classList.toggle('zero', r.count === 0);
+    const p = (total > 0) ? (r.count / total) * 100 : 0;
+    pctEl.textContent = p.toFixed(2)+'%';
+    pctEl.classList.toggle('zero', p === 0);
+  }
+
+  const ranked = withPct
+    .filter(r => r.count != null)
+    .sort((a,b) => b.count - a.count || a.pos - b.pos);
+
+  const top3 = ranked.slice(0,3);
+  renderPodium(1, top3[0]);
+  renderPodium(2, top3[1]);
+  renderPodium(3, top3[2]);
+
+  if (top3[0]) document.getElementById('row'+top3[0].pos)?.classList.add('rank1');
+  if (top3[1]) document.getElementById('row'+top3[1].pos)?.classList.add('rank2');
+  if (top3[2]) document.getElementById('row'+top3[2].pos)?.classList.add('rank3');
+
+  document.getElementById('statRunners').textContent = active.length;
+  document.getElementById('statTotal').textContent   = (total > 0) ? total : '—';
+  document.getElementById('statRefresh').textContent = state.lastRefresh || '—';
+}
+
+function renderPodium(rank, r) {
+  const nm  = document.getElementById('p'+rank+'name');
+  const pct = document.getElementById('p'+rank+'pct');
+  const cnt = document.getElementById('p'+rank+'count');
+  if (!r) {
+    nm.textContent  = '—';
+    pct.textContent = '—';
+    cnt.textContent = '— mentions';
+    return;
+  }
+  nm.textContent  = r.name;
+  pct.textContent = r.pct.toFixed(2)+'%';
+  cnt.textContent = r.count + (r.count === 1 ? ' mention' : ' mentions');
+}
+
+async function refreshCounts() {
+  const active = state.runners
+    .map((r, idx) => ({ name: r.name.trim(), pos: idx+1 }))
+    .filter(r => r.name.length > 0);
+
+  if (active.length === 0) {
+    setStatus('Add at least one runner name before refreshing.', 'warn');
+    return;
+  }
+
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    setStatus('Add your Anthropic API key in Settings below first.', 'err');
+    document.getElementById('settingsPanel').classList.add('open');
+    document.getElementById('settingsArrow').textContent = '▼';
+    return;
+  }
+
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.innerHTML = '<span class="spinner"></span> Searching the web...';
+  setStatus('Claude is running web searches for each runner — this may take 10-30 seconds.', 'warn');
+
+  try {
+    const counts = await queryClaudeForCounts(active, state.track, state.race, apiKey, getModel());
+    for (const a of active) {
+      const c = counts[a.name];
+      if (typeof c === 'number' && isFinite(c) && c >= 0) {
+        state.runners[a.pos-1].count = Math.round(c);
+      } else {
+        state.runners[a.pos-1].count = 0;
+      }
+    }
+    const now = new Date();
+    state.lastRefresh = now.toLocaleString(undefined, { month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+    saveState();
+    renderLeaderboard();
+    const total = active.reduce((acc, a) => acc + (state.runners[a.pos-1].count || 0), 0);
+    setStatus(`Refreshed · ${active.length} runners · ${total} total mentions`, 'ok');
+  } catch (err) {
+    console.error(err);
+    setStatus('Error: ' + (err.message || err), 'err');
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btn.innerHTML = '↻ Refresh Mention Counts';
+  }
+}
+
+function setStatus(msg, cls) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = 'status' + (cls ? ' '+cls : '');
+}
+
+async function queryClaudeForCounts(runners, track, race, apiKey, model) {
+  const horseList = runners.map((r,i) => `${i+1}. ${r.name}`).join('\n');
+  const prompt =
+`You are an analyst estimating internet visibility for racehorses.
+
+Track: ${track}
+Race: ${race}
+Date context: ${new Date().toISOString().slice(0,10)}
+
+For EACH horse name below, use the web_search tool to gauge how many times the horse has been mentioned on the internet in the last 48 hours (race previews, tips, tweets, news, form guides, race cards, race results). Produce a single non-negative integer per horse reflecting relative visibility. Prefer tipster previews, newspaper sports sections, racing forums, and official race cards. Suggested sources: SCMP, The Standard (HK), Idolhorse, Racing Post, Horse Racing Nation, Just Horse Racing, At The Races, SEN, HKJC, Racing.com, Racenet, Punters.com.au, Just Racing, Back A Winner. Score on a 0-to-20+ scale (0 = no mentions, 20+ = headline horse). If a name is very generic you may cross-check with "${track}" or "horse racing" context. If a horse cannot be found at all, return 0.
+
+Horses:
+${horseList}
+
+Return ONLY a JSON object with the EXACT horse names (in uppercase, exactly as given above) as keys and integer counts as values. No explanation, no prose, no markdown fences. Example shape:
+{"HORSE ONE": 12, "HORSE TWO": 4}`;
+
+  const body = {
+    model: model,
+    max_tokens: 2048,
+    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: Math.min(25, Math.max(5, runners.length * 2)) }],
+    messages: [{ role: "user", content: prompt }]
+  };
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (!res.ok) {
+    let errText = res.statusText;
+    try { const ed = await res.json(); errText = ed.error?.message || JSON.stringify(ed); } catch(e) {}
+    throw new Error(`API ${res.status}: ${errText}`);
+  }
+
+  const data = await res.json();
+  const textBlocks = (data.content || []).filter(b => b.type === 'text').map(b => b.text || '').join('\n').trim();
+
+  const parsed = extractJsonObject(textBlocks);
+  if (!parsed) throw new Error('Could not parse JSON counts from Claude response.');
+
+  const out = {};
+  for (const k of Object.keys(parsed)) {
+    const key = String(k).trim().toUpperCase();
+    const v = Number(parsed[k]);
+    if (isFinite(v) && v >= 0) out[key] = Math.round(v);
+  }
+  for (const r of runners) {
+    if (!(r.name in out)) out[r.name] = 0;
+  }
+  return out;
+}
+
+function buildManualPrompt(runners, track, race) {
+  const horseList = runners.map((r,i) => `${i+1}. ${r.name}`).join('\n');
+  return `You are an analyst estimating internet visibility for racehorses. Please use your web search capability.
+
+Track: ${track}
+Race: ${race}
+Date context: ${new Date().toISOString().slice(0,10)}
+
+For EACH horse name below, search the web to gauge how many times the horse has been mentioned on the internet in the last 48 hours (race previews, tips, tweets, news, form guides, race cards, race results). Produce a single non-negative integer per horse reflecting relative visibility. Prefer tipster previews, newspaper sports sections, racing forums, and official race cards. Suggested sources: SCMP, The Standard (HK), Idolhorse, Racing Post, Horse Racing Nation, Just Horse Racing, At The Races, SEN, HKJC, Racing.com, Racenet, Punters.com.au, Just Racing, Back A Winner. Score on a 0-to-20+ scale (0 = no mentions, 20+ = headline horse). If a name is generic you may cross-check with "${track}" or "horse racing" context. If a horse cannot be found at all, return 0.
+
+Horses:
+${horseList}
+
+Return ONLY a JSON object with the EXACT horse names (in uppercase, exactly as given above) as keys and integer counts as values. No explanation, no prose, no markdown fences. Example shape:
+{"HORSE ONE": 12, "HORSE TWO": 4}`;
+}
+
+async function copyPromptToClipboard() {
+  const active = state.runners
+    .map((r, idx) => ({ name: r.name.trim(), pos: idx+1 }))
+    .filter(r => r.name.length > 0);
+  if (active.length === 0) {
+    setStatus('Add at least one runner name first.', 'warn');
+    return;
+  }
+  const prompt = buildManualPrompt(active, state.track, state.race);
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(prompt);
+      ok = true;
+    }
+  } catch(e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = prompt;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch(e) {}
+  }
+  if (ok) {
+    setStatus(`Prompt copied (${active.length} horses) · Paste into your Claude chat, then paste reply below.`, 'ok');
+  } else {
+    document.getElementById('pasteBox').value = prompt;
+    setStatus('Could not auto-copy. Prompt is in the paste box — select all & copy.', 'warn');
+  }
+}
+
+function applyPastedCounts() {
+  const pasted = document.getElementById('pasteBox').value.trim();
+  if (!pasted) {
+    setStatus('Paste Claude\'s JSON reply into the box first.', 'warn');
+    return;
+  }
+  const parsed = extractJsonObject(pasted);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    setStatus('Could not parse JSON. Make sure you pasted a valid JSON object.', 'err');
+    return;
+  }
+  const norm = {};
+  for (const k of Object.keys(parsed)) {
+    const key = String(k).trim().toUpperCase();
+    const v = Number(parsed[k]);
+    if (isFinite(v) && v >= 0) norm[key] = Math.round(v);
+  }
+  const active = state.runners
+    .map((r, idx) => ({ name: r.name.trim(), pos: idx+1 }))
+    .filter(r => r.name.length > 0);
+  if (active.length === 0) {
+    setStatus('No runner names entered.', 'warn');
+    return;
+  }
+  let matched = 0;
+  for (const a of active) {
+    const key = a.name.toUpperCase();
+    if (key in norm) {
+      state.runners[a.pos-1].count = norm[key];
+      matched++;
+    } else {
+      state.runners[a.pos-1].count = 0;
+    }
+  }
+  const now = new Date();
+  state.lastRefresh = now.toLocaleString(undefined, { month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  saveState();
+  renderLeaderboard();
+  const total = active.reduce((acc, a) => acc + (state.runners[a.pos-1].count || 0), 0);
+  if (matched === active.length) {
+    setStatus(`Applied · ${matched}/${active.length} horses matched · ${total} total mentions`, 'ok');
+  } else {
+    setStatus(`Applied · ${matched}/${active.length} horses matched (${active.length-matched} set to 0) · ${total} total mentions`, 'warn');
+  }
+}
+
+function updateModeUI(mode) {
+  const apiRow     = document.getElementById('apiBtnRow');
+  const manPanel   = document.getElementById('manualPanel');
+  const sToggle    = document.getElementById('settingsToggle');
+  const sPanel     = document.getElementById('settingsPanel');
+  const sArrow     = document.getElementById('settingsArrow');
+  const pillApi    = document.getElementById('modeApi');
+  const pillManual = document.getElementById('modeManual');
+  const statusEl   = document.getElementById('statusMsg');
+
+  if (mode === 'manual') {
+    apiRow.style.display = 'none';
+    manPanel.classList.add('open');
+    if (sToggle) sToggle.style.display = 'none';
+    if (sPanel)  sPanel.classList.remove('open');
+    if (sArrow)  sArrow.textContent = '▶';
+    pillApi.classList.remove('active');
+    pillManual.classList.add('active');
+    const cur = statusEl.textContent || '';
+    if (!cur || /Enter runner names|Showing last refreshed|Cleared/.test(cur)) {
+      setStatus('Manual mode · Zero per-refresh cost · Copy prompt, paste into Claude, paste reply back.', '');
+    }
+  } else {
+    apiRow.style.display = '';
+    manPanel.classList.remove('open');
+    if (sToggle) sToggle.style.display = '';
+    pillApi.classList.add('active');
+    pillManual.classList.remove('active');
+    const cur = statusEl.textContent || '';
+    if (!cur || /Manual mode/.test(cur)) {
+      setStatus('Enter runner names, then tap Refresh.', '');
+    }
+  }
+}
+
+function extractJsonObject(text) {
+  if (!text) return null;
+  try { return JSON.parse(text); } catch(e) {}
+  const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch) {
+    try { return JSON.parse(fenceMatch[1].trim()); } catch(e) {}
+  }
+  const start = text.indexOf('{');
+  if (start < 0) return null;
+  let depth = 0, inStr = false, esc = false;
+  for (let i=start; i<text.length; i++) {
+    const ch = text[i];
+    if (inStr) {
+      if (esc) { esc = false; continue; }
+      if (ch === '\\') { esc = true; continue; }
+      if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') { inStr = true; continue; }
+    if (ch === '{') depth++;
+    if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        try { return JSON.parse(text.slice(start, i+1)); } catch(e) { return null; }
+      }
+    }
+  }
+  return null;
+}
+
+function wireMediaNoiseEvents() {
+  document.getElementById('trackSel').addEventListener('change', function(){
+    state.track = this.value; saveState();
+  });
+  document.getElementById('raceSel').addEventListener('change', function(){
+    state.race = this.value; saveState();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if (!confirm('Clear all runner names and counts?')) return;
+    state.runners = Array.from({length: MAX_RUNNERS}, () => ({ name:'', count:null }));
+    state.lastRefresh = null;
+    saveState();
+    for (let i=0; i<MAX_RUNNERS; i++) {
+      const el = document.getElementById('name'+(i+1));
+      if (el) el.value = '';
+    }
+    renderLeaderboard();
+    setStatus('Cleared.', '');
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', refreshCounts);
+
+  document.getElementById('modeApi').addEventListener('click', function(){
+    setMode('api'); updateModeUI('api');
+  });
+  document.getElementById('modeManual').addEventListener('click', function(){
+    setMode('manual'); updateModeUI('manual');
+  });
+
+  document.getElementById('copyPromptBtn').addEventListener('click', copyPromptToClipboard);
+  document.getElementById('applyPasteBtn').addEventListener('click', applyPastedCounts);
+  document.getElementById('clearBtn2').addEventListener('click', function(){
+    document.getElementById('clearBtn').click();
+  });
+  document.getElementById('clearPasteBtn').addEventListener('click', function(){
+    document.getElementById('pasteBox').value = '';
+  });
+
+  const sToggle = document.getElementById('settingsToggle');
+  const sPanel  = document.getElementById('settingsPanel');
+  sToggle.addEventListener('click', () => {
+    sPanel.classList.toggle('open');
+    document.getElementById('settingsArrow').textContent = sPanel.classList.contains('open') ? '▼' : '▶';
+  });
+
+  const keyInput = document.getElementById('apiKey');
+  keyInput.value = getApiKey();
+  keyInput.addEventListener('input', function(){ setApiKey(this.value.trim()); });
+
+  document.getElementById('showKeyBtn').addEventListener('click', function(){
+    const inp = document.getElementById('apiKey');
+    if (inp.type === 'password') { inp.type = 'text'; this.textContent = 'Hide'; }
+    else { inp.type = 'password'; this.textContent = 'Show'; }
+  });
+
+  const modelSel = document.getElementById('modelSel');
+  modelSel.value = getModel();
+  modelSel.addEventListener('change', function(){ setModel(this.value); });
+}
+
+/* Init Media Noise */
+loadState();
+document.getElementById('trackSel').value = state.track;
+document.getElementById('raceSel').value  = state.race;
+buildRunners();
+wireMediaNoiseEvents();
+renderLeaderboard();
+updateModeUI(getMode());
+if (state.lastRefresh) {
+  setStatus('Showing last refreshed counts from ' + state.lastRefresh, '');
+}
+
+
+/* ═══════════════════════════════════════════════════
+   C) EV CALCULATOR  (fixed-params & odds-matrix hidden)
+   ═══════════════════════════════════════════════════ */
+
+const TAKEOUT   = 0.175;
+const MATH_BASE = 0.425;
+const BIO_BASE  = 0.575;
+
+const TRAD = {1.4:'2/5',1.5:'1/2',1.6:'3/5',1.8:'4/5',2.0:'EVS',2.2:'6/5',2.4:'7/5',2.6:'8/5',
+              2.8:'9/5',3.0:'2/1',3.5:'5/2',4.0:'3/1',5.0:'4/1',6.0:'5/1',
+              8.0:'7/1',10.0:'9/1',15.0:'14/1',20.0:'19/1'};
+
+let spearman = 32.50;
+let oddsVal  = 2.80;
+
+function getWinProb(signal, odds) {
+  const impliedProb = 1 / odds;
+  const signalRatio = signal / 65;
+  const mathWeight  = signalRatio * MATH_BASE;
+  const adj = impliedProb + (mathWeight * (1 - impliedProb)) - ((1 - signalRatio) * BIO_BASE * impliedProb * 0.5);
+  return Math.max(0.01, Math.min(0.95, adj));
+}
+function getEV(signal, odds) { return (getWinProb(signal, odds) * odds) - 1; }
+function findMinOdds(signal) {
+  for (let o = 1.05; o <= 30; o += 0.05) { if (getEV(signal, o) > 0) return o; }
+  return null;
+}
+function evColor(ev) {
+  if (ev > 0.15) return '#2ECC8A'; if (ev > 0.06) return '#7ACC5A';
+  if (ev > 0.01) return '#C9A84C'; if (ev > -0.04) return '#E8963A'; return '#E84A3A';
+}
+function verdict(ev) {
+  if (ev > 0.15) return { t:'STRONG BET', s:'high confidence value',   c:'#2ECC8A', b:'rgba(46,204,138,0.12)' };
+  if (ev > 0.06) return { t:'VIABLE BET', s:'positive expectation',    c:'#7ACC5A', b:'rgba(122,204,90,0.10)' };
+  if (ev > 0.01) return { t:'MARGINAL',   s:'proceed with caution',    c:'#C9A84C', b:'rgba(201,168,76,0.10)' };
+  if (ev >-0.04) return { t:'BORDERLINE', s:'insufficient edge',       c:'#E8963A', b:'rgba(232,150,58,0.10)' };
+  return               { t:'AVOID',       s:'negative expectation',    c:'#E84A3A', b:'rgba(232,74,58,0.10)'  };
+}
+function fmtOddsFull(o) {
+  const hk = (o-1).toFixed(1);
+  const tr = TRAD[Math.round(o*2)/2] || '—';
+  return `$${o.toFixed(2)} decimal · HK $${hk} · ${tr}`;
+}
+
+function updateEV() {
+  const ev = getEV(spearman, oddsVal), wp = getWinProb(spearman, oddsVal);
+  const be = 1/oddsVal, edge = wp-be, minOdds = findMinOdds(spearman);
+  const c = evColor(ev), v = verdict(ev);
+
+  document.getElementById('evDisplay').textContent = (ev>=0?'+':'')+(ev*100).toFixed(1)+'¢';
+  document.getElementById('evDisplay').style.color = c;
+
+  const badge = document.getElementById('verdictBadge');
+  badge.textContent = v.t; badge.style.color = v.c;
+  badge.style.background = v.b; badge.style.borderColor = v.c+'55';
+  document.getElementById('verdictSub').textContent = v.s;
+  document.getElementById('verdictSub').style.color  = v.c+'BB';
+
+  const moDec = document.getElementById('moDecimal');
+  if (minOdds) { moDec.textContent='$'+minOdds.toFixed(2); moDec.style.color='#2ECC8A'; document.getElementById('moSub').textContent=fmtOddsFull(minOdds); }
+  else         { moDec.textContent='N/A'; moDec.style.color='var(--red)'; document.getElementById('moSub').textContent='signal too weak for any viable odds'; }
+
+  document.getElementById('moBreak').textContent  = (be*100).toFixed(2)+'%';
+  document.getElementById('moBreak').style.color   = wp>be?'#2ECC8A':'#E84A3A';
+  document.getElementById('moStatus').textContent  = wp>be?'above break-even — edge exists':'below break-even — no edge';
+
+  document.getElementById('sc-math').textContent    = spearman.toFixed(2)+'%';
+  document.getElementById('sc-minodds').textContent = minOdds?'$'+minOdds.toFixed(2):'N/A';
+  document.getElementById('sc-minodds').style.color = minOdds?'#2ECC8A':'#E84A3A';
+  const edgeEl = document.getElementById('sc-edge');
+  edgeEl.textContent = (edge>=0?'+':'')+(edge*100).toFixed(2)+'%';
+  edgeEl.style.color  = edge>0?'#2ECC8A':'#E84A3A';
+}
+
+function bindEvSlider(sid, tfId, outId, min, max, fmt, cb) {
+  const s = document.getElementById(sid);
+  function refresh() {
+    const v = parseFloat(s.value);
+    document.getElementById(tfId).style.width = ((v-min)/(max-min)*100)+'%';
+    document.getElementById(outId).textContent = fmt(v);
+    cb(v); updateEV();
+  }
+  s.addEventListener('input', refresh); refresh();
+}
+
+bindEvSlider('mathS','mathTF','mathOut', 5,   65,   v => v.toFixed(2)+'%',       v => spearman=v);
+bindEvSlider('oddsS','oddsTF','oddsOut', 110, 2000, v => '$'+(v/100).toFixed(2), v => oddsVal=v/100);
+updateEV();
+
+
+/* ═══════════════════════════════════════════════════
+   D) MULTIPLIER PARLAY CALCULATOR
+   ═══════════════════════════════════════════════════ */
+
+const RAKE = 0.175;
+
+const BET_TYPES = [
+  { id:'trixie',  name:'Trixie',       runners:3, costPerUnit:4,   label:'3 races · 4 bets'   },
+  { id:'yankee',  name:'Yankee',       runners:4, costPerUnit:11,  label:'4 races · 11 bets'  },
+  { id:'sYankee', name:'Super Yankee', runners:5, costPerUnit:26,  label:'5 races · 26 bets'  },
+  { id:'heinz',   name:'Heinz',        runners:6, costPerUnit:57,  label:'6 races · 57 bets'  },
+  { id:'sHeinz',  name:'Super Heinz',  runners:7, costPerUnit:120, label:'7 races · 120 bets' },
+  { id:'goliath', name:'Goliath',      runners:8, costPerUnit:240, label:'8 races · 240 bets' },
+];
+
+let selectedBetType  = BET_TYPES[0];
+let selectedWinUnits   = 0.5;
+let selectedPlaceUnits = 1.0;
+
+const btGrid = document.getElementById('betTypeGrid');
+BET_TYPES.forEach((bt, i) => {
+  const pill = document.createElement('div');
+  pill.className = 'bet-pill' + (i===0?' active':'');
+  pill.innerHTML  = `<div class="bp-name">${bt.name}</div><div class="bp-info">$${bt.costPerUnit}/unit · ${bt.runners} runners</div>`;
+  pill.addEventListener('click', () => {
+    selectedBetType = bt;
+    document.querySelectorAll('.bet-pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    buildOddsRows();
+    updateStakeDisplay();
+    hideParlayResult();
+  });
+  btGrid.appendChild(pill);
+});
+
+document.querySelectorAll('#winUnitBtns .unit-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedWinUnits = parseFloat(btn.dataset.units);
+    document.querySelectorAll('#winUnitBtns .unit-btn').forEach(b => {
+      b.classList.remove('active','win-active');
+    });
+    btn.classList.add('active','win-active');
+    document.getElementById('winUnitCustom').value = '';
+    updateStakeDisplay(); hideParlayResult();
+  });
+});
+document.getElementById('winUnitCustom').addEventListener('input', function() {
+  const v = parseFloat(this.value);
+  if (!isNaN(v) && v > 0) {
+    selectedWinUnits = v;
+    document.querySelectorAll('#winUnitBtns .unit-btn').forEach(b => b.classList.remove('active','win-active'));
+    updateStakeDisplay(); hideParlayResult();
+  }
+});
+
+document.querySelectorAll('#placeUnitBtns .unit-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedPlaceUnits = parseFloat(btn.dataset.units);
+    document.querySelectorAll('#placeUnitBtns .unit-btn').forEach(b => {
+      b.classList.remove('active','place-active');
+    });
+    btn.classList.add('active','place-active');
+    document.getElementById('placeUnitCustom').value = '';
+    updateStakeDisplay(); hideParlayResult();
+  });
+});
+document.getElementById('placeUnitCustom').addEventListener('input', function() {
+  const v = parseFloat(this.value);
+  if (!isNaN(v) && v > 0) {
+    selectedPlaceUnits = v;
+    document.querySelectorAll('#placeUnitBtns .unit-btn').forEach(b => b.classList.remove('active','place-active'));
+    updateStakeDisplay(); hideParlayResult();
+  }
+});
+
+function updateStakeDisplay() {
+  const cost = selectedBetType.costPerUnit;
+  const winStake   = selectedWinUnits   * cost;
+  const placeStake = selectedPlaceUnits * cost;
+  const totalStake = winStake + placeStake;
+
+  document.getElementById('winStakeVal').textContent   = '$'+winStake.toFixed(2);
+  document.getElementById('placeStakeVal').textContent = '$'+placeStake.toFixed(2);
+  document.getElementById('totalStakeVal').textContent = '$'+totalStake.toFixed(2);
+
+  document.getElementById('winStakeMeta').textContent   = selectedWinUnits+'u × $'+cost;
+  document.getElementById('placeStakeMeta').textContent = selectedPlaceUnits+'u × $'+cost;
+  document.getElementById('totalStakeMeta').textContent = 'win + place';
+}
+
+function buildOddsRows() {
+  const n   = selectedBetType.runners;
+  const box = document.getElementById('oddsRows');
+  box.innerHTML = '';
+  document.getElementById('oddsTitle').textContent =
+    `${selectedBetType.name} — ${n} Runners · Win & Place Odds`;
+
+  for (let i = 1; i <= n; i++) {
+    const row = document.createElement('div');
+    row.className = 'odds-row';
+    row.innerHTML = `
+      <div class="odds-row-label">
+        Race ${i}
+        <span>Runner ${i}</span>
+      </div>
+      <input type="number" class="odds-input win-input"   id="win${i}"
+             min="1.01" max="200" step="0.05" placeholder="$0.00">
+      <input type="number" class="odds-input place-input" id="place${i}"
+             min="1.01" max="200" step="0.05" placeholder="$0.00">
+    `;
+    box.appendChild(row);
+  }
+
+  if (selectedBetType.id === 'trixie') {
+    document.getElementById('win1').placeholder   = '$2.80';
+    document.getElementById('win2').placeholder   = '$4.50';
+    document.getElementById('win3').placeholder   = '$1.80';
+    document.getElementById('place1').placeholder = '$1.40';
+    document.getElementById('place2').placeholder = '$1.90';
+    document.getElementById('place3').placeholder = '$1.20';
+  }
+}
+
+function clearOdds() {
+  const n = selectedBetType.runners;
+  for (let i = 1; i <= n; i++) {
+    const w = document.getElementById('win'+i);
+    const p = document.getElementById('place'+i);
+    if (w) w.value = '';
+    if (p) p.value = '';
+  }
+  hideParlayResult();
+}
+
+function hideParlayResult() {
+  document.getElementById('parlayResult').style.display = 'none';
+}
+
+function getCombinations(arr, k) {
+  if (k===0) return [[]];
+  if (arr.length < k) return [];
+  const [first, ...rest] = arr;
+  return [...getCombinations(rest,k-1).map(c=>[first,...c]), ...getCombinations(rest,k)];
+}
+
+function calculateParlay() {
+  const n = selectedBetType.runners;
+  const winOdds=[], placeOdds=[];
+  let hasAllWin=true, hasAllPlace=true;
+
+  for (let i=1; i<=n; i++) {
+    const wEl = document.getElementById('win'+i);
+    const pEl = document.getElementById('place'+i);
+    const wv  = wEl ? parseFloat(wEl.value) : NaN;
+    const pv  = pEl ? parseFloat(pEl.value) : NaN;
+    if (isNaN(wv) || wv < 1.01) hasAllWin   = false;
+    if (isNaN(pv) || pv < 1.01) hasAllPlace = false;
+    winOdds.push(  isNaN(wv) ? null : wv );
+    placeOdds.push(isNaN(pv) ? null : pv );
+  }
+
+  if (!hasAllWin && !hasAllPlace) {
+    alert('Please enter odds for all runners in at least one column (Win or Place).');
+    return;
+  }
+
+  const cost = selectedBetType.costPerUnit;
+
+  const winTotalStake   = selectedWinUnits   * cost;
+  const placeTotalStake = selectedPlaceUnits * cost;
+  const totalStake      = winTotalStake + placeTotalStake;
+
+  const winStakePerBet   = selectedWinUnits;
+  const placeStakePerBet = selectedPlaceUnits;
+
+  const winRakeAmount   = RAKE * winTotalStake;
+  const placeRakeAmount = RAKE * placeTotalStake;
+
+  const indices = Array.from({length:n},(_,i)=>i);
+
+  let winGross=0, placeGross=0, totalBets=0;
+  const typeCounts = {};
+
+  for (let k=2; k<=n; k++) {
+    const combos = getCombinations(indices, k);
+    const typeName = ['','','Double','Treble','Fourfold','Fivefold','Sixfold','Sevenfold','Eightfold'][k] || `${k}-fold`;
+    typeCounts[typeName] = { count:combos.length, winTotal:0, placeTotal:0 };
+
+    combos.forEach(combo => {
+      totalBets++;
+      if (hasAllWin) {
+        const wp = combo.reduce((a,idx)=>a*winOdds[idx],1);
+        const wr = winStakePerBet * wp;
+        winGross += wr;
+        typeCounts[typeName].winTotal += wr;
+      }
+      if (hasAllPlace) {
+        const pp = combo.reduce((a,idx)=>a*placeOdds[idx],1);
+        const pr = placeStakePerBet * pp;
+        placeGross += pr;
+        typeCounts[typeName].placeTotal += pr;
+      }
+    });
+  }
+
+  const winNet      = hasAllWin   ? Math.max(0, winGross   - winRakeAmount)   : null;
+  const placeNet    = hasAllPlace ? Math.max(0, placeGross - placeRakeAmount) : null;
+  const winProfit   = winNet   !== null ? winNet   - winTotalStake   : null;
+  const placeProfit = placeNet !== null ? placeNet - placeTotalStake : null;
+
+  function fmtM(v)   { return '$'+Math.abs(v).toFixed(2); }
+  function fmtPL(v)  { return (v>=0?'+':'-')+'$'+Math.abs(v).toFixed(2)+(v>=0?' profit':' loss'); }
+  function plColor(v){ return v>=0?'var(--green)':'var(--red)'; }
+  function retColor(net,stake){ return net>stake?'var(--green)':net>0?'var(--amber)':'var(--red)'; }
+
+  const winRetEl = document.getElementById('winReturn');
+  const winPrEl  = document.getElementById('winProfit');
+  if (winNet !== null) {
+    winRetEl.textContent = fmtM(winNet);
+    winRetEl.style.color = retColor(winNet, winTotalStake);
+    winPrEl.textContent  = fmtPL(winProfit);
+    winPrEl.style.color  = plColor(winProfit);
+  } else {
+    winRetEl.textContent = '—'; winRetEl.style.color = 'var(--muted)';
+    winPrEl.textContent  = 'no win odds entered'; winPrEl.style.color = 'var(--muted)';
+  }
+
+  const placeRetEl = document.getElementById('placeReturn');
+  const placePrEl  = document.getElementById('placeProfit');
+  if (placeNet !== null) {
+    placeRetEl.textContent = fmtM(placeNet);
+    placeRetEl.style.color = retColor(placeNet, placeTotalStake);
+    placePrEl.textContent  = fmtPL(placeProfit);
+    placePrEl.style.color  = plColor(placeProfit);
+  } else {
+    placeRetEl.textContent = '—'; placeRetEl.style.color = 'var(--muted)';
+    placePrEl.textContent  = 'no place odds entered'; placePrEl.style.color = 'var(--muted)';
+  }
+
+  document.getElementById('brBetType').textContent    = selectedBetType.name;
+  document.getElementById('brCombos').textContent     = totalBets+' bets';
+  document.getElementById('brWinUnits').textContent   = selectedWinUnits+(selectedWinUnits===1?' unit':' units');
+  document.getElementById('brPlaceUnits').textContent = selectedPlaceUnits+(selectedPlaceUnits===1?' unit':' units');
+  document.getElementById('brWinStake').textContent   = '$'+winTotalStake.toFixed(2);
+  document.getElementById('brPlaceStake').textContent = '$'+placeTotalStake.toFixed(2);
+  document.getElementById('brStake').textContent      = '$'+totalStake.toFixed(2);
+  document.getElementById('brWinGross').textContent   = hasAllWin   ? '$'+winGross.toFixed(2)   : '—';
+  document.getElementById('brPlaceGross').textContent = hasAllPlace ? '$'+placeGross.toFixed(2) : '—';
+  document.getElementById('brWinRake').textContent    = hasAllWin   ? '-$'+winRakeAmount.toFixed(2)+' (17.5% × $'+winTotalStake.toFixed(2)+')'   : '—';
+  document.getElementById('brPlaceRake').textContent  = hasAllPlace ? '-$'+placeRakeAmount.toFixed(2)+' (17.5% × $'+placeTotalStake.toFixed(2)+')' : '—';
+
+  const brWP = document.getElementById('brWinProfit');
+  brWP.textContent = winProfit!==null ? (winProfit>=0?'+':'')+'$'+winProfit.toFixed(2) : '—';
+  brWP.style.color  = winProfit!==null ? plColor(winProfit) : 'var(--muted)';
+
+  const brPP = document.getElementById('brPlaceProfit');
+  brPP.textContent = placeProfit!==null ? (placeProfit>=0?'+':'')+'$'+placeProfit.toFixed(2) : '—';
+  brPP.style.color  = placeProfit!==null ? plColor(placeProfit) : 'var(--muted)';
+
+  const comboBody = document.getElementById('comboBody');
+  comboBody.innerHTML = '';
+  Object.entries(typeCounts).forEach(([type,d]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td style="color:var(--gold-dim);">${type}</td>
+      <td>${d.count}</td>
+      <td style="color:var(--blue);">${hasAllWin   ? '$'+d.winTotal.toFixed(2)   : '—'}</td>
+      <td style="color:var(--green);">${hasAllPlace ? '$'+d.placeTotal.toFixed(2) : '—'}</td>`;
+    comboBody.appendChild(tr);
+  });
+
+  document.getElementById('parlayResult').style.display = 'block';
+  document.getElementById('parlayResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleComboTable() {
+  const tbl = document.getElementById('comboTable');
+  tbl.classList.toggle('open');
+  document.getElementById('comboArrow').textContent = tbl.classList.contains('open') ? '▼' : '▶';
+  document.getElementById('comboLabel').textContent = tbl.classList.contains('open') ? 'Hide combination breakdown' : 'Show combination breakdown';
+}
+
+/* Init Parlay */
+buildOddsRows();
+updateStakeDisplay();
+</script>
+
+</body>
+</html>
